@@ -42,6 +42,19 @@ li:last-child{border-bottom:0}
 .modal p{font-size:19px}
 button.waiting{background:#fff;color:var(--mu);border-color:var(--bd);cursor:default}
 button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
+.entry{text-align:center}
+.entry h2{font-size:24px}
+.chatbtn{position:fixed;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:#2f7d6d;color:#fff;font-size:15px;font-weight:700;border:0;cursor:pointer;z-index:50;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.chatpanel{position:fixed;right:16px;bottom:92px;width:min(340px,calc(100vw - 32px));background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:50;display:none;overflow:hidden}
+.chatpanel.on{display:block}
+.chathead{background:#2f7d6d;color:#fff;padding:12px 14px;font-weight:700}
+.chatbody{padding:12px;height:220px;overflow-y:auto;font-size:15px}
+.chatbody p{background:#eef6f3;border-radius:10px;padding:8px 10px;margin:0 0 8px}
+.chatbody p.me{background:#fdf3d7;text-align:right}
+.chatfoot{display:flex;gap:6px;padding:10px;border-top:1px solid var(--bd)}
+.chatfoot input{margin:0}
+.chatfoot button{width:auto;margin:0;padding:8px 12px;font-size:15px}
+
 #person{background:linear-gradient(180deg,#fdf3d7 0%,#fdeecf 34%,#e8f4f0 68%,#dcefd9 100%);border-radius:14px;padding:14px;position:relative;overflow:hidden}
 #person .box{position:relative;z-index:1}
 .sun{position:absolute;right:20px;top:14px;width:56px;height:56px;border-radius:50%;background:#ffcf4d;box-shadow:0 0 0 8px rgba(255,207,77,.25);display:flex;align-items:center;justify-content:center;font-size:26px;z-index:0}
@@ -93,6 +106,7 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 <div id="otherRoleBox" style="display:none"><label for="otherRole">Please type your role</label><input id="otherRole" type="text" placeholder="Type your role"></div>
 <label for="userPhoto">Photo (optional) — so the patient can recognise you</label><input id="userPhoto" type="file" accept="image/*">
 <img id="photoPreview" style="display:none;width:96px;height:96px;border-radius:50%;object-fit:cover" alt="Photo preview">
+<div class="box" style="border:2px solid #f2c94c"><h2>Admin passwords - set on this device only</h2><p>The Admin creates a caregiver password and an admin password here. They are saved only on this device, never sent anywhere. Do not use a real password you use anywhere else - this is a class demo, not real security.</p><label for="newCarePw">Caregiver password</label><input id="newCarePw" type="password" placeholder="Create a caregiver password"><label for="newAdminPw">Admin password</label><input id="newAdminPw" type="password" placeholder="Create an admin password"><button onclick="savePasswords()">Save passwords</button><p id="pwMsg"></p></div>
 <button onclick="addUser()">Add this person</button>
 <p id="setupMsg"></p>
 <h2>People set up</h2><ul id="userList"></ul>
@@ -105,8 +119,8 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 <div id="mainApp" class="view">
 <div style="margin-bottom:14px">
 <button class="ghost" onclick="showView('person')">Person view</button>
-<button class="ghost" onclick="showView('caregiver')">Caregiver view</button>
-<button class="ghost" onclick="openSetup()">Setup</button>
+<button class="ghost" id="careBtn" style="display:none" onclick="showView('caregiver')">Caregiver view</button>
+<button class="ghost" onclick="askAdmin()">Setup (Admin only)</button>
 <button class="ghost" onclick="exportCSV()">Save setup as CSV</button>
 </div>
 
@@ -138,6 +152,13 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 <div id="checkModal" class="modal"><div class="card"><h2>Is this task completed?</h2><p id="checkText"></p><p>Please ask your caregiver or a family member to check it before it is marked as done.</p><button id="checkYes" onclick="confirmRequest()">Yes, ask my caregiver to check</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelRequest()">Not yet</button></div></div>
 <div class="fn">Denassist demo — made-up data only. Built with AI tools for class presentation. How to run: open Denassist_app.html in a browser. No sign-in needed. How to update: edit the reminders and faces in the file. If it stops working: contact Admin.</div>
 </div>
+
+<div id="entryModal" class="modal on"><div class="card entry"><h2>Welcome to Denassist</h2><p>Who is using Denassist now?</p><button onclick="enterAsPerson()">I am the patient or family - person view only</button><button onclick="askCaregiver()" style="background:#fff;color:var(--go)">I am the caregiver - log in</button><p class="fn">The caregiver view is for the caregiver only. The setup page is for the Admin only.</p></div></div>
+<div id="carePwModal" class="modal"><div class="card"><h2>Caregiver log in</h2><p>Please enter the caregiver password.</p><input id="carePw" type="password" placeholder="Caregiver password"><button onclick="checkCaregiver()">Log in as caregiver</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelCaregiver()">Cancel - person view only</button><p id="carePwMsg"></p></div></div>
+<div id="adminPwModal" class="modal"><div class="card"><h2>Admin log in</h2><p>Setup is for the Admin only. Please enter the admin password.</p><input id="adminPw" type="password" placeholder="Admin password"><button onclick="checkAdmin()">Log in as Admin</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelAdmin()">Cancel</button><p id="adminPwMsg"></p><p class="fn">No password set yet? Go to Setup first - the Admin creates the passwords there, on this device only.</p></div></div>
+<button class="chatbtn" onclick="toggleChat()">Chat</button>
+<div id="chatPanel" class="chatpanel"><div class="chathead">Denassist Helper - chat</div><div class="chatbody" id="chatBody"><p>Hello! I am the Denassist helper. Ask me how to use the app, or tap "Admin log in" below.</p></div><div style="padding:0 10px"><button class="ghost" onclick="chatAdmin()">Admin log in</button> <button class="ghost" onclick="chatCaregiver()">Caregiver log in</button></div><div class="chatfoot"><input id="chatInput" type="text" placeholder="Type your question"><button onclick="sendChat()">Send</button></div></div>
+<script src="//code.tidio.co/itnmrhef9rhmndixd0c40o6bf3dxpuxi.js" async></script>
 </main>
 <script>
 let USERS=[];
@@ -189,7 +210,7 @@ const a=document.createElement('a');
 a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
 a.download='Denassist_users.csv'; a.click();
 }
-function openSetup(){ document.getElementById('setup').classList.add('on'); document.getElementById('mainApp').classList.remove('on'); renderUsers(); }
+function openSetup(){ document.getElementById('entryModal').classList.remove('on'); document.getElementById('setup').classList.add('on'); document.getElementById('mainApp').classList.remove('on'); renderUsers(); }
 function finishSetup(){
 if(!USERS.length){ document.getElementById('setupMsg').textContent='Please add at least one person first.'; return; }
 document.getElementById('setup').classList.remove('on'); document.getElementById('mainApp').classList.add('on'); renderFaces(); showView('person');
@@ -237,6 +258,105 @@ document.getElementById('wellDone').textContent=done.size?('Well done — '+done
 document.getElementById('careProgressText').textContent=done.size+' of '+TASKS.length+' done today. Keep going — every small step counts.';
 document.getElementById('careProgressBar').style.width=Math.round(done.size/TASKS.length*100)+'%';
 }
+
+// --- Login gates (demo only) ---
+// Passwords are created by the Admin on this device and kept in this browser only.
+// They are never sent anywhere. This is a class demo - anyone who can open the file can bypass it, so do not use it for real patient data.
+let caregiverIn = false;
+let adminIn = false;
+let adminTarget = 'setup';
+function getPw(key){ try{ return localStorage.getItem(key)||''; }catch(e){ return ''; } }
+function setPw(key, v){ try{ localStorage.setItem(key, v); }catch(e){} }
+function savePasswords(){
+  const c = document.getElementById('newCarePw').value;
+  const a = document.getElementById('newAdminPw').value;
+  if(!c || c.length < 4 || !a || a.length < 4){ document.getElementById('pwMsg').textContent = 'Please make both passwords at least 4 characters.'; return; }
+  setPw('denassist_care_pw', c); setPw('denassist_admin_pw', a);
+  document.getElementById('newCarePw').value=''; document.getElementById('newAdminPw').value='';
+  document.getElementById('pwMsg').textContent = 'Passwords saved on this device. Share the caregiver password with the caregiver, and keep the admin password private.';
+}
+function enterAsPerson(){
+  caregiverIn = false;
+  document.getElementById('entryModal').classList.remove('on');
+  document.getElementById('setup').classList.remove('on');
+  document.getElementById('mainApp').classList.add('on');
+  document.getElementById('careBtn').style.display = 'none';
+  showView('person');
+}
+function askCaregiver(){
+  document.getElementById('entryModal').classList.remove('on');
+  if(!getPw('denassist_care_pw')){ document.getElementById('carePwMsg').textContent = 'No caregiver password has been set yet. Ask the Admin to set one in Setup first.'; }
+  document.getElementById('carePwModal').classList.add('on');
+}
+function checkCaregiver(){
+  const v = document.getElementById('carePw').value;
+  if(getPw('denassist_care_pw') && v === getPw('denassist_care_pw')){
+    caregiverIn = true;
+    document.getElementById('carePw').value='';
+    document.getElementById('carePwModal').classList.remove('on');
+    document.getElementById('setup').classList.remove('on');
+    document.getElementById('mainApp').classList.add('on');
+    document.getElementById('careBtn').style.display = '';
+    showView('caregiver');
+  } else {
+    document.getElementById('carePwMsg').textContent = 'Wrong password. The person view will load only.';
+  }
+}
+function cancelCaregiver(){
+  document.getElementById('carePwModal').classList.remove('on');
+  enterAsPerson();
+}
+function askAdmin(){
+  adminTarget = 'setup';
+  if(!getPw('denassist_admin_pw')){
+    // No admin password yet - let the Admin go to Setup to create one.
+    openSetup(); return;
+  }
+  document.getElementById('adminPwModal').classList.add('on');
+}
+function checkAdmin(){
+  const v = document.getElementById('adminPw').value;
+  if(getPw('denassist_admin_pw') && v === getPw('denassist_admin_pw')){
+    adminIn = true;
+    document.getElementById('adminPw').value='';
+    document.getElementById('adminPwModal').classList.remove('on');
+    if(adminTarget === 'setup'){ openSetup(); }
+  } else {
+    document.getElementById('adminPwMsg').textContent = 'Wrong password. Setup is for the Admin only.';
+  }
+}
+function cancelAdmin(){ document.getElementById('adminPwModal').classList.remove('on'); }
+// --- Chatbot (Denassist Helper + Tidio) ---
+function toggleChat(){ document.getElementById('chatPanel').classList.toggle('on'); }
+function chatSay(text, me){
+  const d = document.createElement('div');
+  const p = document.createElement('p');
+  if(me){ p.className = 'me'; }
+  p.textContent = text;
+  document.getElementById('chatBody').appendChild(p);
+}
+function chatAdmin(){ document.getElementById('chatPanel').classList.remove('on'); askAdmin(); }
+function chatCaregiver(){ document.getElementById('chatPanel').classList.remove('on'); askCaregiver(); }
+function sendChat(){
+  const inp = document.getElementById('chatInput');
+  const q = inp.value.trim(); if(!q) return;
+  chatSay(q, true); inp.value='';
+  const l = q.toLowerCase();
+  let a = 'I can help with: how to mark a task as done, how to log in as a caregiver, or how the Admin opens Setup. For a real person to talk to, use the Tidio chat bubble at the bottom of the page.';
+  if(l.indexOf('done') >= 0 || l.indexOf('mark') >= 0){ a = 'Tap "Mark as done" on a task. Denassist will ask if it is completed, and your caregiver will check it before it is marked as done.'; }
+  else if(l.indexOf('caregiver') >= 0){ a = 'To open the caregiver view, tap "I am the caregiver" on the welcome screen, or "Caregiver log in" here, then enter the caregiver password.'; }
+  else if(l.indexOf('admin') >= 0 || l.indexOf('setup') >= 0){ a = 'Setup is for the Admin only. Tap "Admin log in" here, or "Setup (Admin only)" in the app, then enter the admin password. The Admin creates both passwords in Setup, on this device only.'; }
+  else if(l.indexOf('help') >= 0){ a = 'Press the big red HELP button in the person view. It contacts the caregiver. In this demo it does not make a real call.'; }
+  else if(l.indexOf('password') >= 0){ a = 'Passwords are set by the Admin in Setup, on this device only. If you forgot one, ask the Admin to set a new one there.'; }
+  chatSay(a, false);
+}
+// Gate showView: caregiver view needs caregiver login
+const _showView = showView;
+showView = function(v){
+  if(v === 'caregiver' && !caregiverIn){ askCaregiver(); return; }
+  _showView(v);
+};
+
 function toggleTask(i){ if(done.has(i)) done.delete(i); else {done.add(i); pending.delete(i);} render(); }
 function requestCheck(i){ asking=i; document.getElementById('checkText').textContent='Is "'+TASKS[i].text+'" completed?'; document.getElementById('checkModal').classList.add('on'); }
 function confirmRequest(){ if(asking>=0){ pending.add(asking); asking=-1; } document.getElementById('checkModal').classList.remove('on'); render(); }

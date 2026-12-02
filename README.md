@@ -65,6 +65,24 @@ Test avatars: 10 test avatars are in the Denassist_photos folder in Google Drive
 
 Denassist is a single HTML file, so it cannot write directly into Google Drive by itself. On the setup page (and in the app, under Setup), tap "Save setup as CSV — Denassist_users.csv". That downloads Denassist_users.csv with columns name, role, date_setup, photo_file. Save that file in the Google Drive builds folder. A blank Denassist_users.csv with the same columns is already in the builds folder.
 
+## Log in — caregiver view and Admin setup
+
+When Denassist opens, it asks who is using it.
+
+- If you are the patient or family, tap "I am the patient or family" — only the person view loads. The caregiver view stays hidden.
+- If you are the caregiver, tap "I am the caregiver" and enter the caregiver password. After the password is checked, both the person view and the caregiver view load.
+- Setup is for the Admin only. Tap "Setup (Admin only)" and enter the admin password.
+
+Passwords: the Admin creates the caregiver password and the admin password in Setup, on the device itself. They are saved only in that browser, never sent anywhere, and never written into the app file. I did not ask for, and do not hold, any password. Do not use a real password you use anywhere else.
+
+Important: this is a class demo. A password in a single HTML file is not real security — anyone who can open the file can bypass it. Do not use Denassist for real patient data.
+
+## Chatbot
+
+There is a "Chat" button at the bottom right of the app. It opens the Denassist Helper chatbot, which answers simple questions about the app and has "Admin log in" and "Caregiver log in" buttons — tapping one opens the password prompt. The Admin logs in by typing the admin password into that chatbot, or into the Setup prompt.
+
+The app also includes the Tidio live-chat script, so a real person can chat through Tidio. Tidio itself does not check passwords — the password check is done by the app, on the device.
+
 ## How to run it
 
 Open Denassist_app.html in a browser. No sign-in needed.
