@@ -85,11 +85,6 @@ This document logs, in order, every prompt and enhancement from the start of Den
 **Fix:** A logo was designed and shown as a sample first: a warm, smiling sun-head in the middle (a friendly face, a new day, a clear mind), caring hands underneath it holding it gently, a small heart, the name "Denassist", the tagline "Caring for minds, one day at a time", and "Helping people living with dementia — and the people who care for them." The user said "yes pls". The entry screen was made solid (opaque, cream-to-soft-green gradient) with the logo on it, so nothing from the person view shows through. The logo was saved as `Denassist_logo.svg` in the builds folder and in the GitHub repo. Pushed to GitHub, commit `7808acd0`.
 **Test:** TL-10. **Fix:** As above.
 
-### 14. Six-Box Canvas
-**Prompt:** "Now that the app is done, help me to complete the 6-box-canvas" — then: make it into a diagram, show a sample; connect the boxes in order with a professional connector; make it fun; then: too kiddish, make it light hearted and yet impactful; have the text wrapped in a box; do not remove the stepper; add some graphics related to each box; save it as a JPEG.
-**What was built:** `Denassist_six_box_canvas.md` — the six boxes from the Ba Wang canvas, mapped to Denassist: Box 1 User persona, Box 2 Risk scenario, Box 3 Input spec, Box 4 Output expectation, Box 5 Validation check, Box 6 Data governance. Then a diagram, in stages: plain 2-by-3 grid; connected in order with green arrows (snake flow: 1 → 2 → 3 across the top, down, 4 → 5 → 6 back across the bottom); a fun version (rejected — too kiddish); a light-hearted yet impactful version ("A day with Ahmad", one impact line per box: dignity first, safety designed in, less data more trust, calm not noise, it works when it matters, his story stays his own); text wrapped in a box per step; the stepper (numbered circles joined by a vertical line) kept; a graphic added to each box (people, warning triangle, form with photo, phone, checklist, shield). Saved as `Denassist_six_box_canvas.jpg` (760 × 1424), rendered with Python PIL, checked by reading the image back — first render had text running under the graphics, so the text width was narrowed and it was re-rendered clean. The JPEG is in the builds folder in Google Drive; the matching HTML (`Denassist_six_box_canvas_diagram.html`) is in the GitHub repo, commit `cfa0a8c1` (the JPEG itself cannot go through the text-only GitHub snapshot push).
-**Test:** TL-10. **Fix:** Text width narrowed after the first render overlapped the graphics.
-
 ## Test logs
 
 ### TL-01 — Base app loads, 8 tasks, faces, HELP button
@@ -151,8 +146,6 @@ This document logs, in order, every prompt and enhancement from the start of Den
 - `66e364fb` — Set default caregiver and Admin passwords, Admin-only password changes
 - `bce6d885` — Remove Tidio script so only the Denassist Helper chatbot remains
 - `7808acd0` — Add Denassist logo splash screen at launch
-- `8c275a90` — Add Denassist six-box canvas
-- `cfa0a8c1` — Add six-box canvas diagram HTML
 
 ## Files
 - App: `Denassist_app.html` — also `index.html` in the GitHub repo
@@ -160,6 +153,4 @@ This document logs, in order, every prompt and enhancement from the start of Den
 - Readme: `Denassist_readme.md`
 - Users CSV: `Denassist_users.csv` — columns name, role, date_setup, photo_file
 - Avatars: `Denassist_photos/Denassist_avatar_<role>.jpg` — 10 files, one per role
-- Six-Box Canvas: `Denassist_six_box_canvas.md`
-- Canvas diagram: `Denassist_six_box_canvas.jpg` (JPEG, in Drive) and `Denassist_six_box_canvas_diagram.html` (in the GitHub repo)
 - This test log: `Testlog_Denassist.md`
