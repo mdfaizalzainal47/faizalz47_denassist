@@ -121,8 +121,6 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 <div style="margin-bottom:14px">
 <button class="ghost" onclick="showView('person')">Person view</button>
 <button class="ghost" id="careBtn" style="display:none" onclick="showView('caregiver')">Caregiver view</button>
-<button class="ghost" onclick="askAdmin()">Setup (Admin only)</button>
-<button class="ghost" onclick="exportCSV()">Save setup as CSV</button>
 </div>
 
 <div id="person" class="view on">
@@ -354,7 +352,7 @@ function sendChat(){
   let a = 'I can help with: how to mark a task as done, how to log in as a caregiver, or how the Admin opens Setup. For a real person to talk to, use the Tidio chat bubble at the bottom of the page.';
   if(l.indexOf('done') >= 0 || l.indexOf('mark') >= 0){ a = 'Tap "Mark as done" on a task. Denassist will ask if it is completed, and your caregiver will check it before it is marked as done.'; }
   else if(l.indexOf('caregiver') >= 0){ a = 'To open the caregiver view, tap "I am the caregiver" on the welcome screen, or "Caregiver log in" here, then enter the caregiver password.'; }
-  else if(l.indexOf('admin') >= 0 || l.indexOf('setup') >= 0){ a = 'Setup is for the Admin only. Tap "Admin log in" here, or "Setup (Admin only)" in the app, then enter the admin password. The Admin creates both passwords in Setup, on this device only.'; }
+  else if(l.indexOf('admin') >= 0 || l.indexOf('setup') >= 0){ a = 'Setup is for the Admin only. Tap "Admin log in" here in the chat, then enter the admin password. The Admin creates both passwords in Setup, on this device only.'; }
   else if(l.indexOf('help') >= 0){ a = 'Press the big red HELP button in the person view. It contacts the caregiver. In this demo it does not make a real call.'; }
   else if(l.indexOf('password') >= 0){ a = 'Passwords are set by the Admin in Setup, on this device only. If you forgot one, ask the Admin to set a new one there.'; }
   chatSay(a, false);
