@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denassist — Dementia Helper App (Demo)</title>
+<style>
+:root{--bg:#f7f3ea;--card:#fff;--tx:#1d1d1d;--mu:#5f5b52;--bd:#ddd5c3;--go:#2f7d6d;--help:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 system-ui,sans-serif;padding:16px}
+main{max-width:720px;margin:auto}
+h1{font-size:28px;margin:0}
+h2{font-size:20px;margin:0 0 8px}
+.sub{color:var(--mu);margin:4px 0 16px;font-size:15px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.today{font-size:22px;font-weight:700}
+.next{font-size:24px;font-weight:700;margin:6px 0}
+.big{font-size:20px}
+button{font:inherit;font-size:20px;font-weight:700;padding:14px 18px;border-radius:12px;border:2px solid var(--go);background:var(--go);color:#fff;cursor:pointer;width:100%;margin-top:8px}
+button.help{background:var(--help);border-color:var(--help);font-size:24px;padding:18px}
+button.done{background:#fff;color:var(--go)}
+button.done.ticked{background:var(--go);color:#fff}
+button.ghost{background:#fff;color:var(--tx);border-color:var(--bd);font-size:16px;width:auto;padding:8px 14px}
+input,select{font:inherit;font-size:18px;padding:12px;border:2px solid var(--bd);border-radius:10px;width:100%;margin:6px 0 12px;background:#fff;color:var(--tx)}
+label{font-weight:700}
+ul{list-style:none;margin:0;padding:0}
+li{padding:10px 0;border-bottom:1px solid var(--bd)}
+li:last-child{border-bottom:0}
+.faces{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.face{text-align:center;border:1px solid var(--bd);border-radius:12px;padding:12px}
+.face b{display:block;width:64px;height:64px;line-height:64px;border-radius:50%;background:#e8dfc8;font-size:26px;margin:0 auto 8px}
+.face img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 8px}
+.face .thumb{width:48px;height:48px;border-radius:50%;object-fit:cover;vertical-align:middle}
+.fn{color:var(--mu);font-size:13px}
+.view{display:none}
+.view.on{display:block}
+#helpMsg{display:none;background:#fbe9e7;border:2px solid var(--help);border-radius:12px;padding:14px;margin-top:10px;font-size:20px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .card{background:#fff;border-radius:14px;padding:20px;max-width:480px;width:100%}
+.modal h2{font-size:22px}
+.modal p{font-size:19px}
+button.waiting{background:#fff;color:var(--mu);border-color:var(--bd);cursor:default}
+button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
+#person{background:linear-gradient(180deg,#fdf3d7 0%,#fdeecf 34%,#e8f4f0 68%,#dcefd9 100%);border-radius:14px;padding:14px;position:relative;overflow:hidden}
+#person .box{position:relative;z-index:1}
+.sun{position:absolute;right:20px;top:14px;width:56px;height:56px;border-radius:50%;background:#ffcf4d;box-shadow:0 0 0 8px rgba(255,207,77,.25);display:flex;align-items:center;justify-content:center;font-size:26px;z-index:0}
+.rainbow{position:absolute;left:50%;top:6px;width:180px;height:90px;margin-left:-90px;border-radius:90px 90px 0 0;border:8px solid rgba(255,150,150,.4);border-bottom:0;z-index:0}
+.rainbow2{position:absolute;left:50%;top:18px;width:150px;height:75px;margin-left:-75px;border-radius:75px 75px 0 0;border:8px solid rgba(255,210,100,.45);border-bottom:0;z-index:0}
+.rainbow3{position:absolute;left:50%;top:30px;width:120px;height:60px;margin-left:-60px;border-radius:60px 60px 0 0;border:8px solid rgba(140,200,160,.45);border-bottom:0;z-index:0}
+.encourage{background:#fff8e6;border:2px solid #f2c94c;border-radius:14px;padding:12px 14px;text-align:center;margin-bottom:14px;position:relative;z-index:1}
+.encourage b{font-size:20px;color:#7a5a00}
+.flowers{text-align:center;font-size:26px;letter-spacing:6px;position:relative;z-index:1;margin-top:6px}
+.flowers-cap{text-align:center;font-size:13px;color:#5a6b4a;position:relative;z-index:1}
+#caregiver{background:linear-gradient(180deg,#eef6f3 0%,#e2efe9 45%,#d8e8dd 100%);border-radius:14px;padding:14px;position:relative;overflow:hidden}
+#caregiver .box{position:relative;z-index:1}
+.care-header{text-align:center;padding:10px 10px 0;position:relative;z-index:1}
+.care-header h1{font-size:26px;color:#2f5d3a;margin:0}
+.care-header p{font-size:15px;color:#3d5a4a;font-weight:700;margin:4px 0 0}
+.care-mountains{position:relative;height:80px;margin-top:10px}
+.care-mountains .m1{position:absolute;left:0;bottom:0;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:65px solid #7fb069}
+.care-mountains .m2{position:absolute;right:0;bottom:0;width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:78px solid #5a8f6a}
+.care-mountains .sun2{position:absolute;left:50%;top:0;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#ffcf4d;box-shadow:0 0 0 7px rgba(255,207,77,.25);display:flex;align-items:center;justify-content:center;font-size:18px}
+.care-banner{background:#fff;border:2px solid #7fb069;border-radius:14px;padding:14px;text-align:center;margin-bottom:14px;position:relative;z-index:1}
+.care-banner b{font-size:20px;color:#2f5d3a}
+.progress{height:10px;border-radius:6px;background:#e8e8e8;overflow:hidden;margin:8px 0 12px}
+.progress>div{height:100%;background:#2f7d6d}
+.trees{text-align:center;font-size:26px;letter-spacing:6px;position:relative;z-index:1;margin-top:6px}
+.trees-cap{text-align:center;font-size:13px;color:#3d5a4a;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Denassist</h1>
+<div class="sub">Dementia helper app — demo version. All people, photos and reminders here are made up, for class demonstration only. This app does not diagnose, treat, or give medical advice.</div>
+
+<div id="setup" class="view on">
+<div class="box"><h2>Welcome to Denassist — Setup</h2><p>Before you use Denassist, please enter your name and your role. You can add more than one person — for example, the patient and a family member.</p>
+<label for="userName">Your name</label><input id="userName" type="text" placeholder="Type your name">
+<label for="userRole">Your role</label><select id="userRole" onchange="roleChanged()">
+<option value="">Choose your role</option>
+<option>Patient</option>
+<option>Doctor</option>
+<option>Caregiver</option>
+<option>Spouse</option>
+<option>Son</option>
+<option>Daughter</option>
+<option>Parent</option>
+<option>Siblings</option>
+<option>Grandkids</option>
+<option>Others</option>
+</select>
+<div id="otherRoleBox" style="display:none"><label for="otherRole">Please type your role</label><input id="otherRole" type="text" placeholder="Type your role"></div>
+<label for="userPhoto">Photo (optional) — so the patient can recognise you</label><input id="userPhoto" type="file" accept="image/*">
+<img id="photoPreview" style="display:none;width:96px;height:96px;border-radius:50%;object-fit:cover" alt="Photo preview">
+<button onclick="addUser()">Add this person</button>
+<p id="setupMsg"></p>
+<h2>People set up</h2><ul id="userList"></ul>
+<button onclick="exportCSV()">Save setup as CSV — Denassist_users.csv</button>
+<p class="fn">Setup is saved on this device. Tap "Save setup as CSV" to download Denassist_users.csv, then save that file in the Google Drive builds folder. A static app file cannot write directly into Google Drive by itself — the CSV download is how the setup reaches Drive.</p>
+<button onclick="finishSetup()">Continue to Denassist</button>
+</div>
+</div>
+
+<div id="mainApp" class="view">
+<div style="margin-bottom:14px">
+<button class="ghost" onclick="showView('person')">Person view</button>
+<button class="ghost" onclick="showView('caregiver')">Caregiver view</button>
+<button class="ghost" onclick="openSetup()">Setup</button>
+<button class="ghost" onclick="exportCSV()">Save setup as CSV</button>
+</div>
+
+<div id="person" class="view on">
+<div class="sun">☺</div><div class="rainbow"></div><div class="rainbow2"></div><div class="rainbow3"></div>
+<div class="encourage"><b>♥ You are loved. Today is a good day. ♥</b><br>One step at a time — you are doing well.</div>
+<div class="box"><div class="today" id="todayLine">Today</div><div class="next" id="nextLine">Next: Breakfast, then a walk</div><div class="big" id="clockLine"></div></div>
+
+<div class="box"><h2>Today</h2><p>When you tap "Mark as done", Denassist will ask if the task is completed, and ask your caregiver or a family member to check it.</p><ul id="tasks"></ul><p id="wellDone" style="text-align:center;font-weight:700;color:#2f7d6d"></p></div>
+
+<div class="box"><h2>Who is this?</h2><div class="faces" id="faces"></div></div>
+
+<div class="box"><h2>Need help?</h2><p>Press the button below. It will contact your caregiver, Lina.</p><button class="help" onclick="callHelp()">HELP — Call Lina</button><div id="helpMsg">Calling Lina, your caregiver. Please stay where you are. This is a demo — no real call was made.</div></div>
+<div class="flowers">🌸 🌼 🌷 🌻 🌸</div>
+<div class="flowers-cap">Flowers blooming in the garden — growing, a little at a time</div>
+</div>
+
+<div id="caregiver" class="view">
+<div class="care-header"><h1>Caregiver View</h1><p>Steady, step by step — you are not alone</p><div class="care-mountains"><div class="m1"></div><div class="m2"></div><div class="sun2">☺</div></div></div>
+<div class="care-banner"><b>♥ You are not alone.</b><br>Caring is hard, and it matters. One day at a time — your care is what keeps Ahmad safe and loved.<br><span style="font-size:13px;color:#6b7a70">🤝 Family • Friends • Community — walking with you</span></div>
+<div class="box"><h2>Caregiver view — Lina</h2><p>Today's checklist for Ahmad (demo person, age 78). Tap "Mark as done" to tick a task, or tap "Done" again to untick it. Ticking here updates the person view too, and ticking there updates this view — it is the same checklist.</p><p id="careProgressText" style="font-size:14px;color:#666"></p><div class="progress"><div id="careProgressBar" style="width:0%"></div></div><ul id="careTasks"></ul><p id="careSummary"></p></div>
+<div class="box"><h2>Take a breath, too</h2><p>You cannot pour from an empty cup. A short rest, a drink of water, a call to a friend — that is part of caring, not a break from it.</p></div>
+<div class="box"><h2>What was missed?</h2><p id="missed">Nothing missed yet today.</p></div>
+<div class="box"><h2>Important</h2><p>Denassist is a helper, not a replacement for a person being there. It does not give medical advice. If Ahmad is unwell or unsafe, call for help in person.</p></div>
+<div class="trees">🌱 🌿 🌳</div>
+<div class="trees-cap">Like a tree, you grow stronger by standing through every season</div>
+</div>
+
+<div id="checkModal" class="modal"><div class="card"><h2>Is this task completed?</h2><p id="checkText"></p><p>Please ask your caregiver or a family member to check it before it is marked as done.</p><button id="checkYes" onclick="confirmRequest()">Yes, ask my caregiver to check</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelRequest()">Not yet</button></div></div>
+<div class="fn">Denassist demo — made-up data only. Built with AI tools for class presentation. How to run: open Denassist_app.html in a browser. No sign-in needed. How to update: edit the reminders and faces in the file. If it stops working: contact Admin.</div>
+</div>
+</main>
+<script>
+let USERS=[];
+try{ USERS=JSON.parse(localStorage.getItem('denassist_users')||'[]'); }catch(e){ USERS=[]; }
+function saveUsers(){ try{ localStorage.setItem('denassist_users',JSON.stringify(USERS)); }catch(e){} }
+function roleChanged(){ document.getElementById('otherRoleBox').style.display=document.getElementById('userRole').value==='Others'?'block':'none'; }
+function legoSVG(color){
+return `<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Lego-style avatar"><rect x="22" y="2" width="20" height="10" rx="4" fill="#ffd640"/><rect x="12" y="10" width="40" height="30" rx="8" fill="#ffd640"/><circle cx="25" cy="26" r="3" fill="#000"/><circle cx="39" cy="26" r="3" fill="#000"/><path d="M24 32 Q32 38 40 32" stroke="#000" stroke-width="2" fill="none"/><rect x="8" y="42" width="48" height="22" rx="6" fill="${color}"/></svg>`;
+}
+function renderUsers(){
+document.getElementById('userList').innerHTML=USERS.length?USERS.map((u,i)=>`<li>${u.photo_data?`<img class="thumb" src="${u.photo_data}" alt="Photo of ${u.name}"> `:legoSVG('#2f7d6d')}<b>${u.name}</b> — ${u.role}${u.photo_file?` — photo: ${u.photo_file}`:''} <button class="ghost" onclick="removeUser(${i})">Remove</button></li>`).join(''):'<li>No one added yet.</li>';
+}
+function renderFaces(){
+const faces=document.getElementById('faces');
+if(!faces) return;
+if(!USERS.length){
+faces.innerHTML=`<div class="face">${legoSVG('#7c3aed')}Mei<br><span class="fn">Daughter</span></div><div class="face">${legoSVG('#42a5f5')}Ahmad<br><span class="fn">Son</span></div><div class="face">${legoSVG('#66bb6a')}Lina<br><span class="fn">Caregiver</span></div><div class="face">${legoSVG('#eceff1')}Dr Tan<br><span class="fn">Doctor</span></div>`;
+return;
+}
+faces.innerHTML=USERS.map(u=>`<div class="face">${u.photo_data?`<img src="${u.photo_data}" alt="Photo of ${u.name}">`:legoSVG('#2f7d6d')}${u.name}<br><span class="fn">${u.role}</span></div>`).join('');
+}
+function addUser(){
+const name=document.getElementById('userName').value.trim();
+let role=document.getElementById('userRole').value;
+if(role==='Others'){ role=document.getElementById('otherRole').value.trim(); }
+if(!name||!role){ document.getElementById('setupMsg').textContent='Please enter a name and choose a role first.'; return; }
+const photoInput=document.getElementById('userPhoto');
+const file=photoInput&&photoInput.files?photoInput.files[0]:null;
+const photo_file=file?('Denassist_photo_'+name.replace(/[^A-Za-z0-9]+/g,'_')+'.jpg'):'';
+const save=function(photo_data){
+USERS.push({name:name,role:role,date_setup:new Date().toISOString().slice(0,10),photo_file:photo_file,photo_data:photo_data||''});
+saveUsers(); renderUsers(); renderFaces();
+document.getElementById('userName').value=''; document.getElementById('userRole').value=''; document.getElementById('otherRole').value=''; if(photoInput) photoInput.value=''; document.getElementById('photoPreview').style.display='none'; roleChanged();
+document.getElementById('setupMsg').textContent=name+' added as '+role+(photo_file?'. Photo saved as '+photo_file+'.':'. No photo added.');
+};
+if(file){ const r=new FileReader(); r.onload=function(){ save(r.result); }; r.readAsDataURL(file); } else { save(''); }
+}
+document.getElementById('userPhoto').addEventListener('change',function(){
+const f=this.files&&this.files[0];
+if(!f) return;
+const r=new FileReader(); r.onload=function(){ const p=document.getElementById('photoPreview'); p.src=r.result; p.style.display='block'; }; r.readAsDataURL(f);
+});
+function removeUser(i){ USERS.splice(i,1); saveUsers(); renderUsers(); }
+function exportCSV(){
+const head='name,role,date_setup,photo_file';
+const lines=USERS.map(u=>`"${u.name.replace(/"/g,'""')}","${u.role.replace(/"/g,'""')}",${u.date_setup},"${(u.photo_file||'').replace(/"/g,'""')}"`);
+const csv=head+'\n'+lines.join('\n')+'\n';
+const a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+a.download='Denassist_users.csv'; a.click();
+}
+function openSetup(){ document.getElementById('setup').classList.add('on'); document.getElementById('mainApp').classList.remove('on'); renderUsers(); }
+function finishSetup(){
+if(!USERS.length){ document.getElementById('setupMsg').textContent='Please add at least one person first.'; return; }
+document.getElementById('setup').classList.remove('on'); document.getElementById('mainApp').classList.add('on'); renderFaces(); showView('person');
+}
+renderUsers(); renderFaces();
+if(USERS.length){ document.getElementById('setup').classList.remove('on'); document.getElementById('mainApp').classList.add('on'); }
+const TASKS=[
+{time:"8:00 am",text:"Breakfast"},
+{time:"9:00 am",text:"Morning medicine — 1 tablet with water"},
+{time:"10:00 am",text:"Walk with Mei — 20 minutes"},
+{time:"12:30 pm",text:"Lunch"},
+{time:"2:00 pm",text:"Drink a glass of water"},
+{time:"3:00 pm",text:"Rest and listen to music"},
+{time:"6:00 pm",text:"Dinner"},
+{time:"8:00 pm",text:"Evening medicine — 1 tablet with water"}
+];
+const now=new Date();
+document.getElementById('todayLine').textContent=now.toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function tick(){document.getElementById('clockLine').textContent='Time now: '+new Date().toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'})}
+tick(); setInterval(tick,30000);
+const done=new Set();
+const pending=new Set();
+let asking=-1;
+function personButton(i){
+const t=TASKS[i];
+if(done.has(i)) return `<button class="done ticked" disabled>Done ✓</button>`;
+if(pending.has(i)) return `<button class="waiting" disabled>Waiting for caregiver to check</button>`;
+return `<button class="done" onclick="requestCheck(${i})">Mark as done</button>`;
+}
+function careButton(i){
+const t=TASKS[i];
+if(done.has(i)) return `<button class="done ticked" onclick="toggleTask(${i})">Done ✓ — tap to untick</button>`;
+if(pending.has(i)) return `<button class="pending" onclick="caregiverConfirm(${i})">Check and mark as done</button>`;
+return `<button class="done" onclick="toggleTask(${i})">Mark as done</button>`;
+}
+function render(){
+document.getElementById('tasks').innerHTML=TASKS.map((t,i)=>`<li><b>${t.time}</b> — ${t.text}<br>${personButton(i)}</li>`).join('');
+document.getElementById('careTasks').innerHTML=TASKS.map((t,i)=>`<li><b>${t.time}</b> — ${t.text}${pending.has(i)?' — <b>waiting for caregiver check</b>':''}<br>${careButton(i)}</li>`).join('');
+document.getElementById('careSummary').textContent=`${done.size} of ${TASKS.length} done today.`;
+const missed=TASKS.filter((t,i)=>!done.has(i));
+document.getElementById('missed').textContent=missed.length?('Not done yet: '+missed.map(t=>t.text).join(', ')+'.'):'Nothing missed yet today.';
+const next=TASKS.find((t,i)=>!done.has(i));
+document.getElementById('nextLine').textContent=next?('Next: '+next.text+' at '+next.time):'All done for today. Well done.';
+document.getElementById('wellDone').textContent=done.size?('Well done — '+done.size+' thing'+(done.size>1?'s':'')+' finished!'):'';
+document.getElementById('careProgressText').textContent=done.size+' of '+TASKS.length+' done today. Keep going — every small step counts.';
+document.getElementById('careProgressBar').style.width=Math.round(done.size/TASKS.length*100)+'%';
+}
+function toggleTask(i){ if(done.has(i)) done.delete(i); else {done.add(i); pending.delete(i);} render(); }
+function requestCheck(i){ asking=i; document.getElementById('checkText').textContent='Is "'+TASKS[i].text+'" completed?'; document.getElementById('checkModal').classList.add('on'); }
+function confirmRequest(){ if(asking>=0){ pending.add(asking); asking=-1; } document.getElementById('checkModal').classList.remove('on'); render(); }
+function cancelRequest(){ asking=-1; document.getElementById('checkModal').classList.remove('on'); }
+function caregiverConfirm(i){ pending.delete(i); done.add(i); render(); }
+function callHelp(){ document.getElementById('helpMsg').style.display='block'; }
+function showView(v){ document.getElementById('person').classList.toggle('on',v==='person'); document.getElementById('caregiver').classList.toggle('on',v==='caregiver'); }
+render();
+</script>
+</body>
+</html>
