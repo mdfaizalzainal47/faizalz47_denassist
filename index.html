@@ -36,6 +36,11 @@ li:last-child{border-bottom:0}
 .view.on{display:block}
 #helpMsg{display:none;background:#fbe9e7;border:2px solid var(--help);border-radius:12px;padding:14px;margin-top:10px;font-size:20px;font-weight:700}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+#entryModal{background:linear-gradient(180deg,#fdf3d7,#e8f4f0);padding:24px}
+#entryModal .card{box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.splash-logo{width:150px;height:150px;margin:0 auto 8px}
+.splash-tag{font-size:17px;color:#2f5d3a;font-weight:700;margin-top:4px}
+.splash-sub{font-size:15px;color:#5f5b52;margin-top:8px}
 .modal.on{display:flex}
 .modal .card{background:#fff;border-radius:14px;padding:20px;max-width:480px;width:100%;position:relative;z-index:101}
 .modal h2{font-size:22px}
@@ -152,7 +157,7 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 <div class="fn">Denassist demo — made-up data only. Built with AI tools for class presentation. How to run: open Denassist_app.html in a browser. No sign-in needed. How to update: edit the reminders and faces in the file. If it stops working: contact Admin.</div>
 </div>
 
-<div id="entryModal" class="modal on"><div class="card entry"><h2>Welcome to Denassist</h2><p>Who is using Denassist now?</p><button onclick="enterAsPerson()">I am the patient or family - person view only</button><button onclick="askCaregiver()" style="background:#fff;color:var(--go)">I am the caregiver - log in</button><p class="fn">The caregiver view is for the caregiver only. The setup page is for the Admin only.</p></div></div>
+<div id="entryModal" class="modal on"><div class="card entry"><svg class="splash-logo" viewBox="0 0 140 140" role="img" aria-label="Denassist logo - a smiling sun head held by caring hands"><circle cx="70" cy="70" r="62" fill="#fdf3d7" stroke="#f2c94c" stroke-width="3"/><path d="M70 22 a26 26 0 0 1 26 26 a26 26 0 0 1 -10 20 c-4 3 -6 7 -6 12 l0 6 -20 0 0 -6 c0 -5 -2 -9 -6 -12 a26 26 0 0 1 -10 -20 a26 26 0 0 1 26 -26" fill="#ffd640"/><circle cx="60" cy="52" r="3" fill="#333"/><circle cx="80" cy="52" r="3" fill="#333"/><path d="M60 64 Q70 72 80 64" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M48 108 Q70 92 92 108" stroke="#2f7d6d" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M38 98 Q50 88 58 96" stroke="#2f7d6d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 96 Q90 88 102 98" stroke="#2f7d6d" stroke-width="4" fill="none" stroke-linecap="round"/><text x="70" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#b3261e">♥</text></svg><h2 style="font-size:32px;margin:0">Denassist</h2><div class="splash-tag">Caring for minds, one day at a time</div><p>Helping people living with dementia — and the people who care for them.</p><p>Who is using Denassist now?</p><button onclick="enterAsPerson()">I am the patient or family - person view only</button><button onclick="askCaregiver()" style="background:#fff;color:var(--go)">I am the caregiver - log in</button><p class="fn">The caregiver view is for the caregiver only. The setup page is for the Admin only.</p></div></div>
 <div id="carePwModal" class="modal"><div class="card"><h2>Caregiver log in</h2><p>Please enter the caregiver password.</p><input id="carePw" type="password" placeholder="Caregiver password"><button onclick="checkCaregiver()">Log in as caregiver</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelCaregiver()">Cancel - person view only</button><p id="carePwMsg"></p></div></div>
 <div id="adminPwModal" class="modal"><div class="card"><h2>Admin log in</h2><p>Setup is for the Admin only. Please enter the admin password.</p><input id="adminPw" type="password" placeholder="Admin password"><button onclick="checkAdmin()">Log in as Admin</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelAdmin()">Cancel</button><p id="adminPwMsg"></p><p class="fn">Only the Admin can change passwords, in Setup.</p></div></div>
 <button class="chatbtn" onclick="toggleChat()">Chat</button>
