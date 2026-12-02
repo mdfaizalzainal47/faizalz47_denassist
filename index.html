@@ -35,17 +35,17 @@ li:last-child{border-bottom:0}
 .view{display:none}
 .view.on{display:block}
 #helpMsg{display:none;background:#fbe9e7;border:2px solid var(--help);border-radius:12px;padding:14px;margin-top:10px;font-size:20px;font-weight:700}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
 .modal.on{display:flex}
-.modal .card{background:#fff;border-radius:14px;padding:20px;max-width:480px;width:100%}
+.modal .card{background:#fff;border-radius:14px;padding:20px;max-width:480px;width:100%;position:relative;z-index:101}
 .modal h2{font-size:22px}
 .modal p{font-size:19px}
 button.waiting{background:#fff;color:var(--mu);border-color:var(--bd);cursor:default}
 button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 .entry{text-align:center}
 .entry h2{font-size:24px}
-.chatbtn{position:fixed;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:#2f7d6d;color:#fff;font-size:15px;font-weight:700;border:0;cursor:pointer;z-index:50;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.chatpanel{position:fixed;right:16px;bottom:92px;width:min(340px,calc(100vw - 32px));background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:50;display:none;overflow:hidden}
+.chatbtn{position:fixed;right:16px;bottom:16px;width:64px;height:64px;border-radius:50%;background:#2f7d6d;color:#fff;font-size:15px;font-weight:700;border:0;cursor:pointer;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.chatpanel{position:fixed;right:16px;bottom:92px;width:min(340px,calc(100vw - 32px));background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:60;display:none;overflow:hidden}
 .chatpanel.on{display:block}
 .chathead{background:#2f7d6d;color:#fff;padding:12px 14px;font-weight:700}
 .chatbody{padding:12px;height:220px;overflow-y:auto;font-size:15px}
@@ -57,6 +57,7 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 
 #person{background:linear-gradient(180deg,#fdf3d7 0%,#fdeecf 34%,#e8f4f0 68%,#dcefd9 100%);border-radius:14px;padding:14px;position:relative;overflow:hidden}
 #person .box{position:relative;z-index:1}
+.person-sky{position:relative;height:96px;z-index:0}
 .sun{position:absolute;right:20px;top:14px;width:56px;height:56px;border-radius:50%;background:#ffcf4d;box-shadow:0 0 0 8px rgba(255,207,77,.25);display:flex;align-items:center;justify-content:center;font-size:26px;z-index:0}
 .rainbow{position:absolute;left:50%;top:6px;width:180px;height:90px;margin-left:-90px;border-radius:90px 90px 0 0;border:8px solid rgba(255,150,150,.4);border-bottom:0;z-index:0}
 .rainbow2{position:absolute;left:50%;top:18px;width:150px;height:75px;margin-left:-75px;border-radius:75px 75px 0 0;border:8px solid rgba(255,210,100,.45);border-bottom:0;z-index:0}
@@ -125,7 +126,7 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 </div>
 
 <div id="person" class="view on">
-<div class="sun">☺</div><div class="rainbow"></div><div class="rainbow2"></div><div class="rainbow3"></div>
+<div class="person-sky"><div class="sun">☺</div><div class="rainbow"></div><div class="rainbow2"></div><div class="rainbow3"></div></div>
 <div class="encourage"><b>♥ You are loved. Today is a good day. ♥</b><br>One step at a time — you are doing well.</div>
 <div class="box"><div class="today" id="todayLine">Today</div><div class="next" id="nextLine">Next: Breakfast, then a walk</div><div class="big" id="clockLine"></div></div>
 
@@ -154,7 +155,7 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 </div>
 
 <div id="entryModal" class="modal on"><div class="card entry"><h2>Welcome to Denassist</h2><p>Who is using Denassist now?</p><button onclick="enterAsPerson()">I am the patient or family - person view only</button><button onclick="askCaregiver()" style="background:#fff;color:var(--go)">I am the caregiver - log in</button><p class="fn">The caregiver view is for the caregiver only. The setup page is for the Admin only.</p></div></div>
-<div id="carePwModal" class="modal"><div class="card"><h2>Caregiver log in</h2><p>Please enter the caregiver password.</p><input id="carePw" type="password" placeholder="Caregiver password"><button onclick="checkCaregiver()">Log in as caregiver</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelCaregiver()">Cancel - person view only</button><p id="carePwMsg"></p></div></div>
+<div id="carePwModal" class="modal"><div class="card"><h2>Caregiver log in</h2><p>Please enter the caregiver password.</p><input id="carePw" type="password" placeholder="Caregiver password"><button onclick="checkCaregiver()">Log in as caregiver</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelCaregiver()">Cancel - person view only</button><p id="carePwMsg"></p><button class="ghost" style="width:100%;margin-top:8px" onclick="goToSetupFromGate()">Go to Setup to create passwords</button></div></div>
 <div id="adminPwModal" class="modal"><div class="card"><h2>Admin log in</h2><p>Setup is for the Admin only. Please enter the admin password.</p><input id="adminPw" type="password" placeholder="Admin password"><button onclick="checkAdmin()">Log in as Admin</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelAdmin()">Cancel</button><p id="adminPwMsg"></p><p class="fn">No password set yet? Go to Setup first - the Admin creates the passwords there, on this device only.</p></div></div>
 <button class="chatbtn" onclick="toggleChat()">Chat</button>
 <div id="chatPanel" class="chatpanel"><div class="chathead">Denassist Helper - chat</div><div class="chatbody" id="chatBody"><p>Hello! I am the Denassist helper. Ask me how to use the app, or tap "Admin log in" below.</p></div><div style="padding:0 10px"><button class="ghost" onclick="chatAdmin()">Admin log in</button> <button class="ghost" onclick="chatCaregiver()">Caregiver log in</button></div><div class="chatfoot"><input id="chatInput" type="text" placeholder="Type your question"><button onclick="sendChat()">Send</button></div></div>
@@ -275,6 +276,14 @@ function savePasswords(){
   document.getElementById('newCarePw').value=''; document.getElementById('newAdminPw').value='';
   document.getElementById('pwMsg').textContent = 'Passwords saved on this device. Share the caregiver password with the caregiver, and keep the admin password private.';
 }
+
+function goToSetupFromGate(){
+  document.getElementById('carePwModal').classList.remove('on');
+  document.getElementById('adminPwModal').classList.remove('on');
+  document.getElementById('entryModal').classList.remove('on');
+  openSetup();
+}
+
 function enterAsPerson(){
   caregiverIn = false;
   document.getElementById('entryModal').classList.remove('on');
