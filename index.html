@@ -107,7 +107,7 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 <div id="otherRoleBox" style="display:none"><label for="otherRole">Please type your role</label><input id="otherRole" type="text" placeholder="Type your role"></div>
 <label for="userPhoto">Photo (optional) — so the patient can recognise you</label><input id="userPhoto" type="file" accept="image/*">
 <img id="photoPreview" style="display:none;width:96px;height:96px;border-radius:50%;object-fit:cover" alt="Photo preview">
-<div class="box" style="border:2px solid #f2c94c"><h2>Admin passwords - set on this device only</h2><p>The Admin creates a caregiver password and an admin password here. They are saved only on this device, never sent anywhere. Do not use a real password you use anywhere else - this is a class demo, not real security.</p><label for="newCarePw">Caregiver password</label><input id="newCarePw" type="password" placeholder="Create a caregiver password"><label for="newAdminPw">Admin password</label><input id="newAdminPw" type="password" placeholder="Create an admin password"><button onclick="savePasswords()">Save passwords</button><p id="pwMsg"></p></div>
+<div class="box" style="border:2px solid #f2c94c"><h2>Admin passwords - Admin only</h2><p>Only the Admin can change passwords, here in Setup. The default caregiver password is CARE and the default admin password is Admin1 - please change both here. Passwords are saved only on this device, never sent anywhere. This is a class demo, not real security.</p><label for="newCarePw">Caregiver password</label><input id="newCarePw" type="password" placeholder="Create a caregiver password"><label for="newAdminPw">Admin password</label><input id="newAdminPw" type="password" placeholder="Create an admin password"><button onclick="savePasswords()">Save passwords</button><p id="pwMsg"></p></div>
 <button onclick="addUser()">Add this person</button>
 <p id="setupMsg"></p>
 <h2>People set up</h2><ul id="userList"></ul>
@@ -153,8 +153,8 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 </div>
 
 <div id="entryModal" class="modal on"><div class="card entry"><h2>Welcome to Denassist</h2><p>Who is using Denassist now?</p><button onclick="enterAsPerson()">I am the patient or family - person view only</button><button onclick="askCaregiver()" style="background:#fff;color:var(--go)">I am the caregiver - log in</button><p class="fn">The caregiver view is for the caregiver only. The setup page is for the Admin only.</p></div></div>
-<div id="carePwModal" class="modal"><div class="card"><h2>Caregiver log in</h2><p>Please enter the caregiver password.</p><input id="carePw" type="password" placeholder="Caregiver password"><button onclick="checkCaregiver()">Log in as caregiver</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelCaregiver()">Cancel - person view only</button><p id="carePwMsg"></p><button class="ghost" style="width:100%;margin-top:8px" onclick="goToSetupFromGate()">Go to Setup to create passwords</button></div></div>
-<div id="adminPwModal" class="modal"><div class="card"><h2>Admin log in</h2><p>Setup is for the Admin only. Please enter the admin password.</p><input id="adminPw" type="password" placeholder="Admin password"><button onclick="checkAdmin()">Log in as Admin</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelAdmin()">Cancel</button><p id="adminPwMsg"></p><p class="fn">No password set yet? Go to Setup first - the Admin creates the passwords there, on this device only.</p></div></div>
+<div id="carePwModal" class="modal"><div class="card"><h2>Caregiver log in</h2><p>Please enter the caregiver password.</p><input id="carePw" type="password" placeholder="Caregiver password"><button onclick="checkCaregiver()">Log in as caregiver</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelCaregiver()">Cancel - person view only</button><p id="carePwMsg"></p></div></div>
+<div id="adminPwModal" class="modal"><div class="card"><h2>Admin log in</h2><p>Setup is for the Admin only. Please enter the admin password.</p><input id="adminPw" type="password" placeholder="Admin password"><button onclick="checkAdmin()">Log in as Admin</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelAdmin()">Cancel</button><p id="adminPwMsg"></p><p class="fn">Only the Admin can change passwords, in Setup.</p></div></div>
 <button class="chatbtn" onclick="toggleChat()">Chat</button>
 <div id="chatPanel" class="chatpanel"><div class="chathead">Denassist Helper - chat</div><div class="chatbody" id="chatBody"><p>Hello! I am the Denassist helper. Ask me how to use the app, or tap "Admin log in" below.</p></div><div style="padding:0 10px"><button class="ghost" onclick="chatAdmin()">Admin log in</button> <button class="ghost" onclick="chatCaregiver()">Caregiver log in</button></div><div class="chatfoot"><input id="chatInput" type="text" placeholder="Type your question"><button onclick="sendChat()">Send</button></div></div>
 <script src="//code.tidio.co/itnmrhef9rhmndixd0c40o6bf3dxpuxi.js" async></script>
@@ -264,7 +264,7 @@ document.getElementById('careProgressBar').style.width=Math.round(done.size/TASK
 let caregiverIn = false;
 let adminIn = false;
 let adminTarget = 'setup';
-function getPw(key){ try{ return localStorage.getItem(key)||''; }catch(e){ return ''; } }
+function getPw(key){ try{ const v = localStorage.getItem(key); if(v) return v; }catch(e){} return key === 'denassist_care_pw' ? 'CARE' : 'Admin1'; }
 function setPw(key, v){ try{ localStorage.setItem(key, v); }catch(e){} }
 function savePasswords(){
   const c = document.getElementById('newCarePw').value;
@@ -275,12 +275,6 @@ function savePasswords(){
   document.getElementById('pwMsg').textContent = 'Passwords saved on this device. Share the caregiver password with the caregiver, and keep the admin password private.';
 }
 
-function goToSetupFromGate(){
-  document.getElementById('carePwModal').classList.remove('on');
-  document.getElementById('adminPwModal').classList.remove('on');
-  document.getElementById('entryModal').classList.remove('on');
-  openSetup();
-}
 
 function enterAsPerson(){
   caregiverIn = false;
@@ -292,7 +286,6 @@ function enterAsPerson(){
 }
 function askCaregiver(){
   document.getElementById('entryModal').classList.remove('on');
-  if(!getPw('denassist_care_pw')){ document.getElementById('carePwMsg').textContent = 'No caregiver password has been set yet. Ask the Admin to set one in Setup first.'; }
   document.getElementById('carePwModal').classList.add('on');
 }
 function checkCaregiver(){
@@ -315,10 +308,6 @@ function cancelCaregiver(){
 }
 function askAdmin(){
   adminTarget = 'setup';
-  if(!getPw('denassist_admin_pw')){
-    // No admin password yet - let the Admin go to Setup to create one.
-    openSetup(); return;
-  }
   document.getElementById('adminPwModal').classList.add('on');
 }
 function checkAdmin(){

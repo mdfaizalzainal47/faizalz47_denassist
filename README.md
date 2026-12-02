@@ -73,7 +73,7 @@ When Denassist opens, it asks who is using it.
 - If you are the caregiver, tap "I am the caregiver" and enter the caregiver password. After the password is checked, both the person view and the caregiver view load.
 - Setup is for the Admin only. Tap "Setup (Admin only)" and enter the admin password.
 
-Passwords: the Admin creates the caregiver password and the admin password in Setup, on the device itself. They are saved only in that browser, never sent anywhere, and never written into the app file. I did not ask for, and do not hold, any password. Do not use a real password you use anywhere else.
+Passwords: only the Admin can set or change passwords, in Setup, after logging in as Admin. The caregiver has no way to set a password. The default caregiver password is CARE and the default admin password is Admin1 — please change both in Setup after your first log in, because these defaults are written in the app file and anyone who reads it can see them. Changed passwords are saved only in that browser, never sent anywhere.
 
 Important: this is a class demo. A password in a single HTML file is not real security — anyone who can open the file can bypass it. Do not use Denassist for real patient data.
 
