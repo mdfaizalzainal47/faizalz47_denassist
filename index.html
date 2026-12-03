@@ -161,7 +161,7 @@ button.pending{background:#fff;color:#8a6d00;border-color:#d9a441}
 <div id="carePwModal" class="modal"><div class="card"><h2>Caregiver log in</h2><p>Please enter the caregiver password.</p><input id="carePw" type="password" placeholder="Caregiver password"><button onclick="checkCaregiver()">Log in as caregiver</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelCaregiver()">Cancel - person view only</button><p id="carePwMsg"></p></div></div>
 <div id="adminPwModal" class="modal"><div class="card"><h2>Admin log in</h2><p>Setup is for the Admin only. Please enter the admin password.</p><input id="adminPw" type="password" placeholder="Admin password"><button onclick="checkAdmin()">Log in as Admin</button><button class="ghost" style="width:100%;margin-top:8px" onclick="cancelAdmin()">Cancel</button><p id="adminPwMsg"></p><p class="fn">Only the Admin can change passwords, in Setup.</p></div></div>
 <button class="chatbtn" onclick="toggleChat()">Chat</button>
-<div id="chatPanel" class="chatpanel"><div class="chathead">Denassist Helper - chat</div><div class="chatbody" id="chatBody"><p>Hello! I am the Denassist helper. Ask me how to use the app, or tap "Admin log in" below.</p></div><div style="padding:0 10px"><button class="ghost" onclick="chatAdmin()">Admin log in</button> <button class="ghost" onclick="chatCaregiver()">Caregiver log in</button></div><div class="chatfoot"><input id="chatInput" type="text" placeholder="Type your question"><button onclick="sendChat()">Send</button></div></div>
+<div id="chatPanel" class="chatpanel"><div class="chathead">Denassist Helper - chat</div><div class="chatbody" id="chatBody"><p>Hello! I am the Denassist helper. Tap a question below, or type your own.</p><p><button class="ghost" onclick="askFaq('What is Denassist?')">What is Denassist?</button></p><p><button class="ghost" onclick="askFaq('Who is Ahmad?')">Who is Ahmad?</button></p><p><button class="ghost" onclick="askFaq('How do I set it up?')">How do I set it up?</button></p><p><button class="ghost" onclick="askFaq('What roles can I choose?')">What roles can I choose?</button></p><p><button class="ghost" onclick="askFaq('Why does the person need a caregiver to check a task?')">Why does the caregiver check tasks?</button></p><p><button class="ghost" onclick="askFaq('What are the passwords?')">What are the passwords?</button></p><p><button class="ghost" onclick="askFaq('Does the HELP button make a real call?')">Does the HELP button make a real call?</button></p><p><button class="ghost" onclick="askFaq('Does Denassist give medical advice?')">Does Denassist give medical advice?</button></p><p><button class="ghost" onclick="askFaq('Where is the data kept?')">Where is the data kept?</button></p><p><button class="ghost" onclick="askFaq('What if the app stops working?')">What if the app stops working?</button></p></div><div style="padding:0 10px"><button class="ghost" onclick="chatAdmin()">Admin log in</button> <button class="ghost" onclick="chatCaregiver()">Caregiver log in</button></div><div class="chatfoot"><input id="chatInput" type="text" placeholder="Type your question"><button onclick="sendChat()">Send</button></div></div>
 </main>
 <script>
 let USERS=[];
@@ -337,6 +337,10 @@ function chatSay(text, me){
 }
 function chatAdmin(){ document.getElementById('chatPanel').classList.remove('on'); askAdmin(); }
 function chatCaregiver(){ document.getElementById('chatPanel').classList.remove('on'); askCaregiver(); }
+function askFaq(q){
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
 function sendChat(){
   const inp = document.getElementById('chatInput');
   const q = inp.value.trim(); if(!q) return;
@@ -352,9 +356,9 @@ function sendChat(){
   else if(l.indexOf('data') >= 0 || l.indexOf('cloud') >= 0 || l.indexOf('where is') >= 0 || l.indexOf('stored') >= 0 || l.indexOf('store') >= 0){ a = 'Data is kept on the device, in the browser. Photos live in the Denassist_photos folder, and the CSV holds only the photo\'s file name. In a real version, the data would live in the cloud so the patient and caregiver stay in sync across devices — with the device still working offline.'; }
   else if(l.indexOf('why') >= 0 && (l.indexOf('check') >= 0 || l.indexOf('caregiver') >= 0)){ a = 'So nothing is marked done by mistake. When the person taps "Mark as done", the task waits for the caregiver to check it. Only the caregiver can mark it as done.'; }
   else if(l.indexOf('done') >= 0 || l.indexOf('mark') >= 0){ a = 'Tap "Mark as done" on a task. Denassist will ask if it is completed, and your caregiver will check it before it is marked as done.'; }
+  else if(l.indexOf('password') >= 0){ a = 'The default caregiver password is CARE and the default admin password is Admin1. Only the Admin can change passwords, in Setup. Please change both after the first log in — the defaults are written in the app file.'; }
   else if(l.indexOf('caregiver') >= 0){ a = 'To open the caregiver view, tap "I am the caregiver" on the welcome screen, or "Caregiver log in" here, then enter the caregiver password.'; }
   else if(l.indexOf('admin') >= 0 || l.indexOf('setup') >= 0 || l.indexOf('set up') >= 0 || l.indexOf('set it up') >= 0){ a = 'Only the Admin can set it up. Log in as Admin, go to Setup, add each person with their name, role, and an optional photo, then tap "Save setup as CSV" to save the setup in the builds folder.'; }
-  else if(l.indexOf('password') >= 0){ a = 'The default caregiver password is CARE and the default admin password is Admin1. Only the Admin can change passwords, in Setup. Please change both after the first log in — the defaults are written in the app file.'; }
   chatSay(a, false);
 }
 // Gate showView: caregiver view needs caregiver login
