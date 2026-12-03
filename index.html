@@ -326,7 +326,7 @@ function checkAdmin(){
   }
 }
 function cancelAdmin(){ document.getElementById('adminPwModal').classList.remove('on'); }
-// --- Chatbot (Denassist Helper + Tidio) ---
+// --- Chatbot (Denassist Helper) ---
 function toggleChat(){ document.getElementById('chatPanel').classList.toggle('on'); }
 function chatSay(text, me){
   const d = document.createElement('div');
@@ -342,12 +342,19 @@ function sendChat(){
   const q = inp.value.trim(); if(!q) return;
   chatSay(q, true); inp.value='';
   const l = q.toLowerCase();
-  let a = 'I can help with: how to mark a task as done, how to log in as a caregiver, or how the Admin opens Setup. For a real person to talk to, use the Tidio chat bubble at the bottom of the page.';
-  if(l.indexOf('done') >= 0 || l.indexOf('mark') >= 0){ a = 'Tap "Mark as done" on a task. Denassist will ask if it is completed, and your caregiver will check it before it is marked as done.'; }
+  let a = 'I can help with: what Denassist is, how to set it up, roles, passwords, the caregiver check, the HELP button, medical advice, where data is kept, or what to do if the app stops working. Try asking one of those.';
+  if(l.indexOf('medical') >= 0 || l.indexOf('advice') >= 0 || l.indexOf('diagnos') >= 0 || l.indexOf('treat') >= 0){ a = 'No. Denassist does not diagnose, treat, or give medical advice, and it is not a replacement for a person being there.'; }
+  else if(l.indexOf('ahmad') >= 0 || l.indexOf('who is') >= 0){ a = 'Ahmad, 78, is the demo person in the app. He is made up — all people, names, and reminders in Denassist are demo data only, for class. No real patient details are used.'; }
+  else if(l.indexOf('what is denassist') >= 0 || l.indexOf('what is this') >= 0){ a = 'Denassist is a helper app for a person living with dementia, and for their caregiver. The person sees one task at a time, in big clear text, with familiar faces. The caregiver sees what is done, what was missed, and what is waiting for a check.'; }
+  else if(l.indexOf('role') >= 0){ a = 'You can choose Patient, Doctor, Caregiver, Spouse, Son, Daughter, Parent, Siblings, Grandkids, or Others. If you choose Others, type the role in the box — for example, Neighbour.'; }
+  else if(l.indexOf('help') >= 0 || l.indexOf('call') >= 0){ a = 'Press the big red HELP button in the person view. In this demo it does not make a real call — it shows a "stay where you are" message. In a real version it would call or message the caregiver.'; }
+  else if(l.indexOf('stop') >= 0 || l.indexOf('not working') >= 0 || l.indexOf('broken') >= 0 || l.indexOf('fail') >= 0){ a = 'Contact the Admin. Refresh the live link first, then check the GitHub repo and that Pages is still enabled. If the page looks old, wait about a minute — Pages can take a minute to show the new version.'; }
+  else if(l.indexOf('data') >= 0 || l.indexOf('cloud') >= 0 || l.indexOf('where is') >= 0 || l.indexOf('stored') >= 0 || l.indexOf('store') >= 0){ a = 'Data is kept on the device, in the browser. Photos live in the Denassist_photos folder, and the CSV holds only the photo\'s file name. In a real version, the data would live in the cloud so the patient and caregiver stay in sync across devices — with the device still working offline.'; }
+  else if(l.indexOf('why') >= 0 && (l.indexOf('check') >= 0 || l.indexOf('caregiver') >= 0)){ a = 'So nothing is marked done by mistake. When the person taps "Mark as done", the task waits for the caregiver to check it. Only the caregiver can mark it as done.'; }
+  else if(l.indexOf('done') >= 0 || l.indexOf('mark') >= 0){ a = 'Tap "Mark as done" on a task. Denassist will ask if it is completed, and your caregiver will check it before it is marked as done.'; }
   else if(l.indexOf('caregiver') >= 0){ a = 'To open the caregiver view, tap "I am the caregiver" on the welcome screen, or "Caregiver log in" here, then enter the caregiver password.'; }
-  else if(l.indexOf('admin') >= 0 || l.indexOf('setup') >= 0){ a = 'Setup is for the Admin only. Tap "Admin log in" here in the chat, then enter the admin password. The Admin creates both passwords in Setup, on this device only.'; }
-  else if(l.indexOf('help') >= 0){ a = 'Press the big red HELP button in the person view. It contacts the caregiver. In this demo it does not make a real call.'; }
-  else if(l.indexOf('password') >= 0){ a = 'Passwords are set by the Admin in Setup, on this device only. If you forgot one, ask the Admin to set a new one there.'; }
+  else if(l.indexOf('admin') >= 0 || l.indexOf('setup') >= 0 || l.indexOf('set up') >= 0 || l.indexOf('set it up') >= 0){ a = 'Only the Admin can set it up. Log in as Admin, go to Setup, add each person with their name, role, and an optional photo, then tap "Save setup as CSV" to save the setup in the builds folder.'; }
+  else if(l.indexOf('password') >= 0){ a = 'The default caregiver password is CARE and the default admin password is Admin1. Only the Admin can change passwords, in Setup. Please change both after the first log in — the defaults are written in the app file.'; }
   chatSay(a, false);
 }
 // Gate showView: caregiver view needs caregiver login

@@ -142,6 +142,12 @@ This document logs, in order, every prompt and enhancement from the start of Den
 **Expected:** One chatbot only; solid logo splash at launch; canvas JPEG clean.
 **Result:** Pass, after three fixes — (1) the Tidio script was removed, leaving only the Denassist Helper chatbot (commit `bce6d885`); (2) the entry screen was made solid with the Denassist logo (commit `7808acd0`); (3) the first canvas JPEG render had text running under the graphics, so the text width was narrowed and it was re-rendered clean (760 × 1424).
 
+### 15. FAQ answers loaded into the Helper chatbot
+**Prompt:** "Create about 10 questions and answers" — shown as a sample first, then: "load this the answers in the helper chatbot".
+**What was built:** The 10 FAQ answers were added to the Helper chatbot's `sendChat()` keyword matching: what Denassist is, who Ahmad is, how to set it up, roles, why the caregiver checks tasks, passwords, HELP button, medical advice, where data is kept, and what to do if the app stops working. The old fallback answer that pointed to the Tidio chat bubble was also fixed — Tidio was already removed, so the fallback now lists what the Helper can answer.
+**Test:** All 10 questions were typed into the chatbot in a Node test — first run 9 of 10 matched ("How do I set it up?" fell through to the fallback, because "set it up" is not "setup"); the setup keyword was widened to "set up" / "set it up" and the re-test passed 10 of 10. No Tidio references remain in the app file.
+**Fix:** Setup keyword widened, as above.
+
 ## GitHub commits (in order)
 - `110cffc5` — Publish Denassist dementia helper app (plus GitHub "Initial commit" `c7f8325b` underneath)
 - `525d3f3` — Add Denassist test avatars (via GitHub web UI)

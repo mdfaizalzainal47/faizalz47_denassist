@@ -81,7 +81,7 @@ Important: this is a class demo. A password in a single HTML file is not real se
 
 There is a "Chat" button at the bottom right of the app. It opens the Denassist Helper chatbot, which answers simple questions about the app and has "Admin log in" and "Caregiver log in" buttons — tapping one opens the password prompt. The Admin logs in by typing the admin password into that chatbot, or into the Setup prompt.
 
-There is only one chatbot in the app — the Denassist Helper. An earlier Tidio live-chat script was removed, because it added a second chat bubble ("Chat with us") on top of the Helper, and Tidio cannot check passwords. If you want Tidio live chat back as well, tell me and I will add it again.
+There is only one chatbot in the app — the Denassist Helper. It now answers 10 FAQ questions: what Denassist is, who Ahmad is, how to set it up, what roles can be chosen, why the caregiver checks tasks, the passwords, the HELP button, medical advice, where data is kept, and what to do if the app stops working. An earlier Tidio live-chat script was removed, because it added a second chat bubble ("Chat with us") on top of the Helper, and Tidio cannot check passwords. If you want Tidio live chat back as well, tell me and I will add it again.
 
 ## How to run it
 
